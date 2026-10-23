@@ -1,6 +1,6 @@
 # Prateesh M M — UX/UI Design Portfolio
 
-A personal portfolio website showcasing my work in UX/UI design, interaction design, user research, prototyping, and emerging technologies.
+My portfolio website showcasing my work in UX/UI design, interaction design, user research, prototyping, and emerging technologies.
 
 The portfolio focuses on documenting the design process behind each project, from understanding the problem and conducting research to ideation, prototyping, testing, and final outcomes.
 
@@ -12,7 +12,7 @@ The portfolio focuses on documenting the design process behind each project, fro
 
 ## About
 
-I am a UI/UX Design student with an interest in creating useful, accessible, and thoughtful digital experiences.
+I am a UI/UX Design student with an interest in creating useful, accessible and thoughtful digital experiences.
 
 My approach to design focuses on understanding the problem before designing the solution. I work across user research, information architecture, interaction design, visual design, prototyping, usability testing, and design systems.
 
@@ -38,6 +38,8 @@ For collaborations, internships, freelance opportunities, or design-related disc
 **LinkedIn:** https://linkedin.com/in/prateesh-m-m-2147b0302
 
 **Email:** [workwithprateesh@gmail.com](mailto:workwithprateesh@gmail.com)
+
+**Live Website:** https://prateeshs-portfolio.vercel.app/
 
 ---
 
@@ -147,9 +149,6 @@ The homepage contains the primary portfolio sections, while each project has its
 The portfolio is deployed using Vercel.
 
 Production deployments can be connected directly to the GitHub repository, allowing changes pushed to the main branch to be deployed automatically.
-
-**Live Website:** https://prateeshs-portfolio.vercel.app/
-
 ---
 
 ## Future Improvements
@@ -171,4 +170,4 @@ Planned improvements may include:
 
 This project represents my personal portfolio and design work.
 
-The source code may be referenced for learning purposes, but the visual design, written content, case studies, images, and personal branding are not intended for redistribution or reuse without permission.
+The source code may be referenced for learning purposes, but the visual design, written content, case studies, images and personal branding are not intended for redistribution or reuse without permission.
