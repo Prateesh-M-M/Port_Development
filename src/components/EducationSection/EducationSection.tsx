@@ -74,11 +74,11 @@ export const EducationSection = () => {
                 viewport={{ once: true }}
               >
                 <MagicCard
-                  className="h-full p-8 rounded-[2.25rem] border border-border/80 bg-card/80 shadow-xl"
-                  gradientSize={300}
-                  gradientColor="rgba(139, 92, 246, 0.12)"
-                  gradientFrom="#8b5cf6"
-                  gradientTo="#38bdf8"
+                  className="h-full p-8 rounded-[2.25rem] shadow-xl"
+                  gradientSize={320}
+                  gradientFrom="#6366f1"
+                  gradientVia="#d946ef"
+                  gradientTo="#fb923c"
                 >
                   <div className="flex flex-col h-full justify-between gap-6">
                     <div>
