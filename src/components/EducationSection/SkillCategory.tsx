@@ -16,13 +16,55 @@ import {
 } from "lucide-react";
 
 export default function ProfessionalProfile() {
-  const technicalSkills = [ 
-    { name: "UI/UX Design", level: 95, icon: Palette, color: "text-cyan-400" }, 
-    { name: "Figma & Prototyping", level: 94, icon: PenTool, color: "text-purple-400" }, 
-    { name: "User Research & Usability Testing", level: 90, icon: Search, color: "text-emerald-400" }, 
-    { name: "Design Systems", level: 88, icon: Layers, color: "text-amber-400" }, 
-    { name: "HTML / CSS / JavaScript", level: 82, icon: Code2, color: "text-blue-400" }, 
-    { name: "AI & HCI", level: 85, icon: Brain, color: "text-rose-400" }, 
+  const technicalSkills = [
+    {
+      name: "UI/UX Design",
+      level: 95,
+      icon: Palette,
+      color: "text-cyan-400",
+      bar: "from-cyan-400 to-blue-500",
+      glow: "shadow-[0_0_12px_rgba(34,211,238,0.45)]",
+    },
+    {
+      name: "Figma & Prototyping",
+      level: 94,
+      icon: PenTool,
+      color: "text-fuchsia-400",
+      bar: "from-fuchsia-500 to-violet-500",
+      glow: "shadow-[0_0_12px_rgba(217,70,239,0.45)]",
+    },
+    {
+      name: "User Research & Usability Testing",
+      level: 90,
+      icon: Search,
+      color: "text-emerald-400",
+      bar: "from-emerald-400 to-teal-500",
+      glow: "shadow-[0_0_12px_rgba(52,211,153,0.45)]",
+    },
+    {
+      name: "Design Systems",
+      level: 88,
+      icon: Layers,
+      color: "text-amber-400",
+      bar: "from-amber-400 to-orange-500",
+      glow: "shadow-[0_0_12px_rgba(251,146,60,0.45)]",
+    },
+    {
+      name: "HTML / CSS / JavaScript",
+      level: 82,
+      icon: Code2,
+      color: "text-sky-400",
+      bar: "from-sky-400 to-indigo-500",
+      glow: "shadow-[0_0_12px_rgba(99,102,241,0.45)]",
+    },
+    {
+      name: "AI & HCI",
+      level: 85,
+      icon: Brain,
+      color: "text-rose-400",
+      bar: "from-rose-400 to-pink-500",
+      glow: "shadow-[0_0_12px_rgba(244,63,94,0.45)]",
+    },
   ];
 
   const softSkills = [ 
@@ -83,13 +125,13 @@ export default function ProfessionalProfile() {
                   </div>
                   <div className="h-2.5 w-full bg-muted/60 rounded-full overflow-hidden border border-border/40 p-[1px]">
                     <motion.div
-                      className="h-full bg-gradient-to-r from-purple-600 via-primary to-sky-400 rounded-full relative shadow-[0_0_12px_rgba(139,92,246,0.5)]"
+                      className={`h-full bg-gradient-to-r ${skill.bar} ${skill.glow} rounded-full relative`}
                       initial={{ width: 0 }}
                       whileInView={{ width: `${skill.level}%` }}
                       transition={{ duration: 1.5, ease: "easeOut", delay: 0.2 + i * 0.1 }}
                       viewport={{ once: true }}
                     >
-                      <div className="absolute right-0 top-0 bottom-0 w-2 bg-white rounded-full shadow-[0_0_8px_#fff]" />
+                      <div className="absolute right-0 top-0 bottom-0 w-2 bg-white/90 rounded-full shadow-[0_0_8px_rgba(255,255,255,0.8)]" />
                     </motion.div>
                   </div>
                 </div>
