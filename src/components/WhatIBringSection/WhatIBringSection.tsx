@@ -7,6 +7,7 @@ import {
   Accessibility,
   Sparkles,
 } from "lucide-react";
+import { MagicCard } from "../lightswind/magic-card";
 
 const WhatIBringSection = () => {
   const strengths = [
@@ -70,24 +71,33 @@ const WhatIBringSection = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {strengths.map((item, i) => (
           <motion.div
-            key={i}
+            key={item.title}
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: i * 0.1, duration: 0.5 }}
-            className="glass-panel p-7 rounded-3xl border border-foreground/10 group hover:border-primary/30 transition-colors duration-500"
           >
-            <div className="w-11 h-11 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-5 group-hover:bg-primary/15 transition-colors">
-              {item.icon}
-            </div>
+            <MagicCard
+              className="h-full p-7 rounded-3xl"
+              gradientSize={280}
+              gradientFrom="#6366f1"
+              gradientVia="#d946ef"
+              gradientTo="#fb923c"
+            >
+              <div>
+                <div className="w-11 h-11 rounded-2xl bg-indigo-500/10 border border-indigo-500/25 flex items-center justify-center text-indigo-500 dark:text-indigo-400 mb-5 group-hover:scale-110 group-hover:bg-indigo-500/20 group-hover:border-indigo-500/40 transition-all duration-300">
+                  {item.icon}
+                </div>
 
-            <h3 className="text-lg font-bold mb-2">
-              {item.title}
-            </h3>
+                <h3 className="text-lg font-bold mb-2 text-foreground">
+                  {item.title}
+                </h3>
 
-            <p className="text-muted-foreground text-sm leading-relaxed">
-              {item.description}
-            </p>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  {item.description}
+                </p>
+              </div>
+            </MagicCard>
           </motion.div>
         ))}
       </div>
