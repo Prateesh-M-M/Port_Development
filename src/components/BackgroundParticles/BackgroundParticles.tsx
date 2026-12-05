@@ -2,41 +2,35 @@ import { useEffect, useRef } from "react";
 
 /* =========================================================
    CONFIG
-   Tweak these to change what shows up and how it behaves.
 ========================================================= */
 
-const EMOJIS = ["✨", "🎨", "💡", "🚀", "⚡", "🌟", "🎯", "💫", "🔥", "🌈", "⭐", "🎉"];
-
-const SHAPE_TYPES = ["circle", "square", "triangle", "star", "ring"] as const;
+const SHAPE_TYPES = ["circle", "square", "triangle"] as const;
 type ShapeType = (typeof SHAPE_TYPES)[number];
 
-// Mid-saturation colors read fine against both a light and a dark
-// background, so the same palette is used for both themes — only
-// the overall opacity is tuned per theme (see OPACITY_MULTIPLIER).
 const SHAPE_COLORS = ["#3b82f6", "#8b5cf6", "#ec4899", "#22d3ee", "#f59e0b"];
 
-// Roughly one item per this many square px of viewport.
-const AREA_PER_ITEM = 28000;
+// Blur applied to the whole background layer, in px.
+// Lower = crisper shapes, higher = softer glow.
+const BLUR_PX = 14;
 
-// Fraction of items that are emoji vs. drawn shapes.
-const EMOJI_RATIO = 0.55;
+// Roughly one shape per this many square px of viewport.
+const AREA_PER_ITEM = 120000;
+
+// Shape size range (half-width in px). Larger than before so shapes
+// still read as distinct forms after the blur is applied.
+const MIN_SIZE = 40;
+const MAX_SIZE = 110;
 
 // Cursor interaction.
-const CURSOR_RADIUS = 160; // px — how close before an item reacts
-const CURSOR_STRENGTH = 2.2; // how hard items get pushed away
-const MAX_PUSH_SPEED = 3.5; // cap on the mouse-induced velocity component
+const CURSOR_RADIUS = 160;
+const CURSOR_STRENGTH = 2.2;
+const MAX_PUSH_SPEED = 3.5;
 
-// Baseline ambient drift so items are ALWAYS moving, mouse or not.
-const MIN_DRIFT_SPEED = 0.15; // px/frame, minimum baseline speed
-const MAX_DRIFT_SPEED = 0.45; // px/frame, maximum baseline speed
-
-// How quickly the mouse-induced push decays back toward zero once the
-// cursor moves away (closer to 1 = lingers longer, closer to 0 = snappier).
+// Baseline ambient drift so items are always moving.
+const MIN_DRIFT_SPEED = 0.15;
+const MAX_DRIFT_SPEED = 0.45;
 const PUSH_FRICTION = 0.94;
 
-// Dark backgrounds can carry more visual weight before feeling
-// cluttered than light backgrounds can — light mode dims slightly,
-// dark mode runs at full designed opacity.
 const OPACITY_MULTIPLIER = { light: 0.75, dark: 1 };
 
 /* =========================================================
@@ -46,28 +40,20 @@ const OPACITY_MULTIPLIER = { light: 0.75, dark: 1 };
 interface Item {
   x: number;
   y: number;
-  // Constant ambient drift — never decays, guarantees perpetual motion.
   driftVx: number;
   driftVy: number;
-  // Mouse-induced push — decays back to zero via PUSH_FRICTION.
   pushVx: number;
   pushVy: number;
   size: number;
   opacity: number;
   rotation: number;
   rotationSpeed: number;
-  kind: "emoji" | "shape";
-  content: string; // emoji character, or shape type
+  shape: ShapeType;
   color: string;
 }
 
 /* =========================================================
    THEME DETECTION
-   Follows a `dark` class on <html> (the common Tailwind /
-   shadcn pattern) when present, and falls back to the OS-level
-   prefers-color-scheme otherwise. Re-checked live via a
-   MutationObserver so a theme toggle updates it instantly
-   without needing to remount this component.
 ========================================================= */
 
 function getIsDark(): boolean {
@@ -83,68 +69,34 @@ function getIsDark(): boolean {
 
 function drawShape(
   ctx: CanvasRenderingContext2D,
-  type: string,
+  type: ShapeType,
   size: number,
   color: string
 ) {
-  ctx.strokeStyle = color;
   ctx.fillStyle = color;
-  ctx.lineWidth = Math.max(1.5, size * 0.08);
+  ctx.beginPath();
 
-  switch (type as ShapeType) {
-    case "circle": {
-      ctx.beginPath();
+  switch (type) {
+    case "circle":
       ctx.arc(0, 0, size, 0, Math.PI * 2);
-      ctx.fill();
       break;
-    }
-    case "ring": {
-      ctx.beginPath();
-      ctx.arc(0, 0, size, 0, Math.PI * 2);
-      ctx.stroke();
-      break;
-    }
-    case "square": {
-      ctx.beginPath();
+    case "square":
       ctx.rect(-size, -size, size * 2, size * 2);
-      ctx.fill();
       break;
-    }
-    case "triangle": {
-      ctx.beginPath();
+    case "triangle":
       ctx.moveTo(0, -size);
       ctx.lineTo(size * 0.87, size * 0.5);
       ctx.lineTo(-size * 0.87, size * 0.5);
       ctx.closePath();
-      ctx.fill();
       break;
-    }
-    case "star": {
-      const spikes = 5;
-      const outerR = size;
-      const innerR = size * 0.45;
-      ctx.beginPath();
-      for (let i = 0; i < spikes * 2; i++) {
-        const r = i % 2 === 0 ? outerR : innerR;
-        const angle = (Math.PI * i) / spikes - Math.PI / 2;
-        const px = Math.cos(angle) * r;
-        const py = Math.sin(angle) * r;
-        if (i === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
-      }
-      ctx.closePath();
-      ctx.fill();
-      break;
-    }
   }
+
+  ctx.fill();
 }
 
 /* =========================================================
    COMPONENT
-
-   Mount this ONCE at the root of your app (wrapping all
-   routes/pages), not inside an individual page — see the
-   integration notes wherever you're importing this from.
+   Mount once at the app root.
 ========================================================= */
 
 const BackgroundParticles = () => {
@@ -180,21 +132,18 @@ const BackgroundParticles = () => {
     };
 
     const randomDriftComponent = () => {
-      // Random sign, magnitude between MIN and MAX so nothing is ever
-      // fully still, but speeds still vary a bit between items.
-      const speed = MIN_DRIFT_SPEED + Math.random() * (MAX_DRIFT_SPEED - MIN_DRIFT_SPEED);
+      const speed =
+        MIN_DRIFT_SPEED + Math.random() * (MAX_DRIFT_SPEED - MIN_DRIFT_SPEED);
       return Math.random() < 0.5 ? -speed : speed;
     };
 
     const createItems = () => {
       const { width, height } = dimsRef.current;
-      const count = Math.max(8, Math.floor((width * height) / AREA_PER_ITEM));
+      const count = Math.max(4, Math.floor((width * height) / AREA_PER_ITEM));
 
       const items: Item[] = [];
 
       for (let i = 0; i < count; i++) {
-        const isEmoji = Math.random() < EMOJI_RATIO;
-
         items.push({
           x: Math.random() * width,
           y: Math.random() * height,
@@ -202,14 +151,11 @@ const BackgroundParticles = () => {
           driftVy: randomDriftComponent(),
           pushVx: 0,
           pushVy: 0,
-          size: isEmoji ? Math.random() * 14 + 14 : Math.random() * 10 + 8,
-          opacity: Math.random() * 0.35 + 0.15,
+          size: MIN_SIZE + Math.random() * (MAX_SIZE - MIN_SIZE),
+          opacity: Math.random() * 0.35 + 0.25,
           rotation: Math.random() * Math.PI * 2,
           rotationSpeed: (Math.random() - 0.5) * 0.02,
-          kind: isEmoji ? "emoji" : "shape",
-          content: isEmoji
-            ? EMOJIS[Math.floor(Math.random() * EMOJIS.length)]
-            : SHAPE_TYPES[Math.floor(Math.random() * SHAPE_TYPES.length)],
+          shape: SHAPE_TYPES[Math.floor(Math.random() * SHAPE_TYPES.length)],
           color: SHAPE_COLORS[Math.floor(Math.random() * SHAPE_COLORS.length)],
         });
       }
@@ -227,8 +173,6 @@ const BackgroundParticles = () => {
         : OPACITY_MULTIPLIER.light;
 
       itemsRef.current.forEach((item) => {
-        // Cursor repulsion — adds to the push component only, so it
-        // layers on top of the item's constant ambient drift.
         if (mouse.active) {
           const dx = item.x - mouse.x;
           const dy = item.y - mouse.y;
@@ -241,24 +185,20 @@ const BackgroundParticles = () => {
           }
         }
 
-        // Push decays back toward zero, letting the item settle back
-        // into its baseline drift rather than coming to a stop.
         item.pushVx *= PUSH_FRICTION;
         item.pushVy *= PUSH_FRICTION;
 
-        // Cap push speed so a close cursor pass doesn't fling items off.
-        const pushSpeed = Math.sqrt(item.pushVx * item.pushVx + item.pushVy * item.pushVy);
+        const pushSpeed = Math.sqrt(
+          item.pushVx * item.pushVx + item.pushVy * item.pushVy
+        );
         if (pushSpeed > MAX_PUSH_SPEED) {
           item.pushVx = (item.pushVx / pushSpeed) * MAX_PUSH_SPEED;
           item.pushVy = (item.pushVy / pushSpeed) * MAX_PUSH_SPEED;
         }
 
-        // Total motion = constant ambient drift + decaying mouse push.
         item.x += item.driftVx + item.pushVx;
         item.y += item.driftVy + item.pushVy;
 
-        // Bounce off edges — flip both drift and push so direction
-        // change is immediate and permanent (drift never re-decays).
         if (item.x < 0 || item.x > width) {
           item.driftVx *= -1;
           item.pushVx *= -1;
@@ -272,21 +212,11 @@ const BackgroundParticles = () => {
 
         item.rotation += item.rotationSpeed;
 
-        // Draw.
         ctx.save();
         ctx.translate(item.x, item.y);
         ctx.rotate(item.rotation);
         ctx.globalAlpha = item.opacity * themeMultiplier;
-
-        if (item.kind === "emoji") {
-          ctx.font = `${item.size}px sans-serif`;
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
-          ctx.fillText(item.content, 0, 0);
-        } else {
-          drawShape(ctx, item.content, item.size, item.color);
-        }
-
+        drawShape(ctx, item.shape, item.size, item.color);
         ctx.restore();
       });
 
@@ -317,8 +247,6 @@ const BackgroundParticles = () => {
       }
     };
 
-    // Keep theme in sync if the user toggles light/dark mode, or if
-    // the OS-level preference changes and no explicit class is set.
     const themeObserver = new MutationObserver(() => {
       isDarkRef.current = getIsDark();
     });
@@ -354,8 +282,13 @@ const BackgroundParticles = () => {
   return (
     <canvas
       ref={canvasRef}
+      aria-hidden="true"
       className="fixed inset-0 pointer-events-none z-0"
-      style={{ background: "transparent" }}
+      style={{
+        background: "transparent",
+        filter: `blur(${BLUR_PX}px)`,
+        willChange: "transform",
+      }}
     />
   );
 };

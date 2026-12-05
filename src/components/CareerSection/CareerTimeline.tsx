@@ -16,7 +16,6 @@ const experiences: Experience[] = [
     summary: "Web and mobile flows, prototypes and design system work.",
     tags: ["UI/UX", "Design System"],
   },
-
   {
     company: "Gizmo Plugs",
     period: "June 2024 - November 2024",
@@ -24,7 +23,6 @@ const experiences: Experience[] = [
     summary: "User research, journey mapping and Figma prototypes.",
     tags: ["UX Research", "Prototyping"],
   },
-
   {
     company: "Self-Employed",
     period: "April 2020 - May 2021",
@@ -37,7 +35,7 @@ const experiences: Experience[] = [
 export const CareerTimeline = () => {
   return (
     <section id="career" className="mx-auto w-full max-w-5xl px-4 py-12 md:py-20">
-      {/* Header */}
+      {/* Header (unchanged) */}
       <header className="grid gap-6 md:grid-cols-2 md:gap-12">
         <div>
           <span className="inline-flex items-center gap-2 text-sm text-foreground">
@@ -73,22 +71,23 @@ export const CareerTimeline = () => {
         {experiences.map(({ company, period, role, summary, tags }) => (
           <li
             key={`${company}-${period}`}
-            className="group grid gap-4 border-b border-border py-7 first:border-t-0 last:border-b-0 md:grid-cols-[1.3fr_1fr_auto] md:items-center md:gap-8"
+            className="group grid gap-4 border-b border-border py-7 last:border-b-0 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1fr)] md:items-center md:gap-8"
           >
-            {/* Company + period */}
+            {/* Company + role + period */}
             <div>
-              <h3 className="text-lg font-semibold leading-snug">
-                {company}
-              </h3>
+              <h3 className="text-lg font-semibold leading-snug">{company}</h3>
+              <p className="mt-1 text-sm font-medium text-foreground/80">
+                {role}
+              </p>
               <p className="mt-1.5 flex items-center gap-2 text-sm text-muted-foreground">
                 <span aria-hidden="true">•</span>
                 <time>{period}</time>
               </p>
             </div>
 
-            {/* Role + summary */}
-            <p className="max-w-xs text-sm leading-relaxed text-muted-foreground md:text-[0.95rem]">
-              {role}. {summary}
+            {/* Summary */}
+            <p className="max-w-xs text-left text-sm leading-relaxed text-muted-foreground md:text-[0.95rem]">
+              {summary}
             </p>
 
             {/* Tags */}

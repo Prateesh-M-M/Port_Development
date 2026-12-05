@@ -5,20 +5,29 @@ import { cn } from "../lib/utils";
 export interface MagicCardProps extends React.HTMLAttributes<HTMLDivElement> {
   children?: React.ReactNode;
   className?: string;
+  /** Radius of the cursor glow in px */
   gradientSize?: number;
-  gradientColor?: string;
-  gradientOpacity?: number;
+  /** Border outline colours (three stops, left to right) */
   gradientFrom?: string;
+  gradientVia?: string;
   gradientTo?: string;
+  /** Inner spotlight: [core, halo] colours for each theme (use low alpha) */
+  spotlightDark?: [string, string];
+  spotlightLight?: [string, string];
+  /** Border outline thickness in px */
+  borderWidth?: number;
 }
 
 export function MagicCard({
   children,
   className,
-  gradientSize = 260,
-  gradientColor = "rgba(139, 92, 246, 0.12)",
-  gradientFrom = "#8b5cf6",
-  gradientTo = "#38bdf8",
+  gradientSize = 320,
+  gradientFrom = "#6366f1", // indigo
+  gradientVia = "#d946ef", // fuchsia
+  gradientTo = "#fb923c", // orange
+  spotlightDark = ["rgba(129, 140, 248, 0.16)", "rgba(217, 70, 239, 0.07)"],
+  spotlightLight = ["rgba(99, 102, 241, 0.10)", "rgba(217, 70, 239, 0.04)"],
+  borderWidth = 5,
   ...props
 }: MagicCardProps) {
   const mouseX = useMotionValue(-gradientSize);
@@ -38,42 +47,58 @@ export function MagicCard({
     mouseY.set(-gradientSize);
   }, [mouseX, mouseY, gradientSize]);
 
+  // Soft, eased spotlight (core -> halo -> transparent) so there's no hard edge.
+  const spotlightDarkBg = useMotionTemplate`radial-gradient(${gradientSize}px circle at ${mouseX}px ${mouseY}px, ${spotlightDark[0]} 0%, ${spotlightDark[1]} 45%, transparent 80%)`;
+  const spotlightLightBg = useMotionTemplate`radial-gradient(${gradientSize}px circle at ${mouseX}px ${mouseY}px, ${spotlightLight[0]} 0%, ${spotlightLight[1]} 45%, transparent 80%)`;
+
+  // Outline gradient: tighter than the spotlight so it traces the edge near the cursor.
+  const borderBg = useMotionTemplate`radial-gradient(${gradientSize * 0.85}px circle at ${mouseX}px ${mouseY}px, ${gradientFrom} 0%, ${gradientVia} 40%, ${gradientTo} 70%, transparent 100%)`;
+
   return (
     <div
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       className={cn(
-        "group relative flex flex-col justify-between rounded-3xl border border-border/80 bg-card/90 backdrop-blur-md p-8 shadow-sm transition-all duration-300 hover:shadow-2xl hover:-translate-y-1.5 overflow-hidden cursor-pointer",
+        "group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-border/60 bg-card/80 p-8 shadow-sm backdrop-blur-md transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl cursor-pointer",
         className
       )}
       {...props}
     >
-      {/* Magic Spotlight Glow */}
+      {/* Spotlight (light mode) */}
       <motion.div
-        className="pointer-events-none absolute -inset-px rounded-3xl opacity-0 transition-opacity duration-300 group-hover:opacity-100 z-0"
-        style={{
-          background: useMotionTemplate`
-            radial-gradient(${gradientSize}px circle at ${mouseX}px ${mouseY}px, ${gradientColor}, transparent 75%)
-          `,
-        }}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100 dark:hidden"
+        style={{ background: spotlightLightBg }}
       />
 
-      {/* Magic Glowing Border Outline */}
+      {/* Spotlight (dark mode) */}
       <motion.div
-        className="pointer-events-none absolute -inset-px rounded-3xl opacity-0 transition-opacity duration-300 group-hover:opacity-100 z-0"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 hidden rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100 dark:block"
+        style={{ background: spotlightDarkBg }}
+      />
+
+      {/* Glowing border outline (masked so ONLY the edge shows) */}
+      <motion.div
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-px z-0 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         style={{
-          background: useMotionTemplate`
-            radial-gradient(${gradientSize}px circle at ${mouseX}px ${mouseY}px, ${gradientFrom}, ${gradientTo}, transparent 70%)
-          `,
-          maskImage: "linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)",
-          WebkitMaskImage: "linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)",
+          background: borderBg,
+          padding: borderWidth,
+          // Two stacked masks: one clipped to the content box, one to the
+          // border box. XOR/exclude leaves just the padding ring visible.
+          maskImage: "linear-gradient(#000, #000), linear-gradient(#000, #000)",
+          maskClip: "content-box, border-box",
           maskComposite: "exclude",
+          WebkitMaskImage: "linear-gradient(#000, #000), linear-gradient(#000, #000)",
+          WebkitMaskClip: "content-box, border-box",
           WebkitMaskComposite: "xor",
-          padding: "1.5px",
         }}
       />
 
-      <div className="relative z-10 w-full flex flex-col h-full justify-between">{children}</div>
+      <div className="relative z-10 flex h-full w-full flex-col justify-between">
+        {children}
+      </div>
     </div>
   );
 }
