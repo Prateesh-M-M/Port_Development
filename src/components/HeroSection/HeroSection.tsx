@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowRight, Download, Github, Linkedin, Mail, Dribbble,  } from "lucide-react";
+import { ArrowRight, Download, Github, Linkedin, Mail, Dribbble } from "lucide-react";
 import TechStackSection from "../TechStackSection/TechStackSection";
 import { Button } from "../lightswind/button";
 import { Badge } from "../lightswind/badge";
@@ -21,47 +21,64 @@ const handleResumeDownload = () => {
 };
 
 export const HeroSection = () => {
-
   const lenis = useLenis();
 
-    const scrollToProjects = () => {
-      const element = document.getElementById("projects");
-      if (!element) return;
+  const scrollToProjects = () => {
+    const element = document.getElementById("projects");
+    if (!element) return;
 
-      if (lenis) {
-        lenis.scrollTo(element, { offset: -100 });
-      } else {
-        element.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    };
+    if (lenis) {
+      lenis.scrollTo(element, { offset: -100 });
+    } else {
+      element.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 
   return (
-    <section id="hero" className="relative min-h-[100vh] flex flex-col pt-12 md:pt-16 overflow-hidden bg-background">
-      {/* Background Dot Pattern with Radial Vignette Shade */}
-      <DotPattern width={16} height={16} cx={1} cy={1} cr={1} glow />
-      
+    <section
+      id="hero"
+      className="relative min-h-[100vh] flex flex-col pt-12 md:pt-16 overflow-hidden bg-background"
+    >
+      {/* Background dot pattern (works in light + dark, fades toward the edges) */}
+      <div className="pointer-events-none absolute inset-0 z-0 [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_80%)]">
+        <DotPattern
+          width={16}
+          height={16}
+          cx={1}
+          cy={1}
+          cr={1}
+          glow
+          className="text-slate-900/30 dark:text-white/30"
+        />
+      </div>
+
       {/* Main Content Area */}
       <div className="relative z-10 max-w-7xl mx-auto px-6 w-full flex-1 flex flex-col md:flex-row items-center justify-center gap-12 md:gap-20 pb-12">
-        
         {/* Left Content */}
-        <motion.div 
+        <motion.div
           className="flex-1 flex flex-col items-center md:items-start text-center md:text-left pt-0"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.2, duration: 0.5 }}
             className="mb-6"
           >
-            <Badge variant="outline" size="lg" className="gap-2.5 py-1.5 px-4 glass-panel border-foreground/10">
+            <Badge
+              variant="outline"
+              size="lg"
+              className="gap-2.5 py-1.5 px-4 glass-panel border-foreground/10"
+            >
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
               </span>
-              <span className="text-xs font-medium text-muted-foreground">Available for work</span>
+              <span className="text-xs font-medium text-muted-foreground">
+                Available for work
+              </span>
             </Badge>
           </motion.div>
 
@@ -72,17 +89,26 @@ export const HeroSection = () => {
             className="mb-4 text-center md:text-left"
           >
             <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-2">
-              Hi, I'm
+              Hi, I&apos;m
             </h1>
-            
-            {/* Light Theme: Clean Vibrant Gradient Text */}
+
+            {/* Light theme: animated gradient name */}
             <div className="block dark:hidden">
-              <span className="bg-gradient-to-r from-violet-600 via-sky-500 via-purple-600 to-indigo-600 bg-clip-text text-transparent font-extrabold text-[clamp(3rem,6.5vw,5.5rem)] leading-none tracking-tight block pb-2 select-none">
+              <motion.span
+                className="block pb-2 font-extrabold leading-none tracking-tight select-none bg-clip-text text-transparent text-[clamp(3rem,6.5vw,5.5rem)]"
+                style={{
+                  backgroundImage:
+                    "linear-gradient(90deg, #1d4ed8 0%, #4f46e5 25%, #c026d3 45%, #0ea5e9 65%, #1d4ed8 100%)",
+                  backgroundSize: "200% auto",
+                }}
+                animate={{ backgroundPosition: ["0% 50%", "200% 50%"] }}
+                transition={{ duration: 6, ease: "linear", repeat: Infinity }}
+              >
                 Prateesh M M
-              </span>
+              </motion.span>
             </div>
 
-            {/* Dark Theme: Rich Lightswind Aurora Text Effect */}
+            {/* Dark theme: Lightswind aurora text effect */}
             <div className="hidden dark:block">
               <AuroraTextEffect
                 text="Prateesh M M"
@@ -93,16 +119,18 @@ export const HeroSection = () => {
             </div>
           </motion.div>
 
-          <motion.p 
+          <motion.p
             className="text-lg md:text-xl text-muted-foreground max-w-xl mb-8 leading-relaxed w-full"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.5, duration: 0.8 }}
           >
-            I design digital experiences where people, design and technology come together — from thoughtful interfaces to intelligent and accessible experiences.
+            I design digital experiences where people, design and technology come
+            together — from thoughtful interfaces to intelligent and accessible
+            experiences.
           </motion.p>
 
-          <motion.div 
+          <motion.div
             className="flex flex-wrap items-center justify-center md:justify-start gap-4 mb-10 w-full md:w-auto"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -112,8 +140,8 @@ export const HeroSection = () => {
               size="lg"
               onClick={scrollToProjects}
               className="rounded-full px-7 h-12 bg-primary text-primary-foreground font-semibold flex items-center gap-2 hover:bg-primary/90 transition-all shadow-[0_0_20px_rgba(139,92,246,0.3)] hover:shadow-[0_0_30px_rgba(139,92,246,0.5)] hover:-translate-y-1"
-            >              
-            View Work <ArrowRight className="w-4 h-4" />
+            >
+              View Work <ArrowRight className="w-4 h-4" />
             </Button>
             <Button
               size="lg"
@@ -169,7 +197,7 @@ export const HeroSection = () => {
         </motion.div>
 
         {/* Right Content - Visual Hanging ID Card */}
-        <motion.div 
+        <motion.div
           className="flex-1 w-full max-w-md relative flex justify-center items-center py-2"
           initial={{ opacity: 0, y: -20, filter: "blur(10px)" }}
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
@@ -192,9 +220,9 @@ export const HeroSection = () => {
 
                 {/* Profile Photo with Dual Glowing Ring */}
                 <div className="mt-1 relative w-28 h-28 rounded-full p-1 bg-gradient-to-tr from-cyan-400 via-primary to-purple-400 backdrop-blur-md shadow-2xl border border-white/50 overflow-hidden group">
-                  <img 
-                    src="https://cdn.dribbble.com/users/21000923/avatars/normal/33f58c51d210ee81739f701f913d154d.jpeg?1715928035" 
-                    alt="Prateesh M M" 
+                  <img
+                    src="https://cdn.dribbble.com/users/21000923/avatars/normal/33f58c51d210ee81739f701f913d154d.jpeg?1715928035"
+                    alt="Prateesh M M"
                     className="w-full h-full object-cover rounded-full filter contrast-105"
                     loading="eager"
                   />
@@ -205,7 +233,9 @@ export const HeroSection = () => {
               {/* Card Body */}
               <div className="p-5 flex flex-col items-center text-center bg-card text-card-foreground flex-1 gap-3">
                 <div>
-                  <h3 className="text-xl font-extrabold tracking-tight text-foreground">Prateesh M M</h3>
+                  <h3 className="text-xl font-extrabold tracking-tight text-foreground">
+                    Prateesh M M
+                  </h3>
                   <div className="inline-flex items-center gap-1.5 mt-1 px-3 py-0.5 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-semibold">
                     <span>UI/UX Designer</span>
                   </div>
@@ -216,19 +246,27 @@ export const HeroSection = () => {
                 {/* Details 2x2 Grid */}
                 <div className="grid grid-cols-2 gap-2.5 w-full text-left bg-muted/40 p-3 rounded-xl border border-border/50">
                   <div>
-                    <span className="text-muted-foreground block text-[9px] uppercase tracking-widest font-bold">Specialty</span>
+                    <span className="text-muted-foreground block text-[9px] uppercase tracking-widest font-bold">
+                      Specialty
+                    </span>
                     <span className="font-bold text-foreground text-xs">UX Design</span>
                   </div>
                   <div>
-                    <span className="text-muted-foreground block text-[9px] uppercase tracking-widest font-bold">Location</span>
+                    <span className="text-muted-foreground block text-[9px] uppercase tracking-widest font-bold">
+                      Location
+                    </span>
                     <span className="font-bold text-foreground text-xs">Bangalore, IN</span>
                   </div>
                   <div>
-                    <span className="text-muted-foreground block text-[9px] uppercase tracking-widest font-bold">Experience</span>
+                    <span className="text-muted-foreground block text-[9px] uppercase tracking-widest font-bold">
+                      Experience
+                    </span>
                     <span className="font-bold text-foreground text-xs">2+ Years</span>
                   </div>
                   <div>
-                    <span className="text-muted-foreground block text-[9px] uppercase tracking-widest font-bold">Status</span>
+                    <span className="text-muted-foreground block text-[9px] uppercase tracking-widest font-bold">
+                      Status
+                    </span>
                     <span className="font-bold text-emerald-500 text-xs flex items-center gap-1">
                       ● Active
                     </span>
@@ -262,10 +300,10 @@ export const HeroSection = () => {
             </div>
           </HangingIdCard>
         </motion.div>
-
+        
       </div>
 
-      {/* Marquee appended natively to the bottom to span Full Width */}
+      {/* Marquee appended natively to the bottom to span full width */}
       <div className="w-full relative z-10 mt-auto">
         <TechStackSection />
       </div>
