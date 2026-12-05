@@ -6,23 +6,27 @@ const services = [
   {
     icon: Code2,
     title: "UI/UX Design",
-    description: "Creating intuitive and engaging digital experiences through user research, wireframing, prototyping and thoughtful interface design.",
+    description:
+      "Creating intuitive and engaging digital experiences through user research, wireframing, prototyping and thoughtful interface design.",
   },
   {
     icon: Palette,
     title: "Product Design",
-    description: "Designing user-centered digital products from contcept to final interface, balancing user needs, business goals and brand consistency.",
+    description:
+      "Designing user-centered digital products from concept to final interface, balancing user needs, business goals and brand consistency.",
   },
   {
     icon: Cpu,
     title: "AI & Intelligent Interfaces",
-    description: "Exploring AI-Driven experiences and adaptive inerfaces that make digital prodcts more personalized, accessible and intelligent.",
+    description:
+      "Exploring AI-driven experiences and adaptive interfaces that make digital products more personalized, accessible and intelligent.",
   },
   {
     icon: Layers,
     title: "Design Systems",
-    description: "Building scalable design systems with reusable components, clear visual standards and consistent experiences across digital products.",
-  }
+    description:
+      "Building scalable design systems with reusable components, clear visual standards and consistent experiences across digital products.",
+  },
 ];
 
 export const ServicesSection = () => {
@@ -39,7 +43,8 @@ export const ServicesSection = () => {
           What I Do
         </h2>
         <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
-          Designing thoughtful digital experiences that combine user needs, accessibility, visual design, and emerging technology.
+          Designing thoughtful digital experiences that combine user needs,
+          accessibility, visual design, and emerging technology.
         </p>
       </motion.div>
 
@@ -48,24 +53,23 @@ export const ServicesSection = () => {
           const Icon = service.icon;
           return (
             <motion.div
-              key={i}
+              key={service.title}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.1, duration: 0.5 }}
               viewport={{ once: true, amount: 0.1 }}
             >
               <MagicCard
-                className="h-full p-8 rounded-[2rem] border border-border/80 bg-card/80"
-                gradientSize={280}
-                gradientColor="rgba(139, 92, 246, 0.12)"
-                gradientFrom="#8b5cf6"
-                gradientTo="#38bdf8"
+                className="h-full p-8 rounded-[2rem]"
+                gradientSize={320}
+                gradientFrom="#6366f1"
+                gradientVia="#d946ef"
+                gradientTo="#fb923c"
               >
                 <div className="flex flex-col h-full justify-between gap-6">
                   <div>
-                    {/* Consistent Icon Styling with signature primary color */}
-                    <div className="w-14 h-14 rounded-2xl bg-primary/10 border border-primary/25 text-primary flex items-center justify-center mb-6 shadow-sm group-hover:scale-110 group-hover:bg-primary/20 group-hover:border-primary/40 transition-all duration-300">
-                      <Icon className="w-7 h-7 text-primary" />
+                    <div className="w-14 h-14 rounded-2xl bg-indigo-500/10 border border-indigo-500/25 text-indigo-500 dark:text-indigo-400 flex items-center justify-center mb-6 shadow-sm group-hover:scale-110 group-hover:bg-indigo-500/20 group-hover:border-indigo-500/40 transition-all duration-300">
+                      <Icon className="w-7 h-7" />
                     </div>
                     <h3 className="text-2xl font-bold mb-3 text-foreground tracking-tight">
                       {service.title}
