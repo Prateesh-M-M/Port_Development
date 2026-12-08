@@ -468,7 +468,7 @@ export default function VidyaVani() {
   });
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-transparent text-foreground">
       <Header />
 
       <motion.div

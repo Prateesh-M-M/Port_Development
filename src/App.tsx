@@ -349,11 +349,14 @@ function App() {
 
         {/* Global Cursor */}
 
-        <SmoothCursor
-          glowEffect
-          showTrail
-          trailLength={4}
-        />
+  {/* Foreground application */}
+  <div className="relative z-[2]">
+
+    <SmoothCursor
+      glowEffect
+      showTrail
+      trailLength={4}
+    />
 
         {/* Fix Lenis's cached scroll height on every route change */}
 
@@ -408,6 +411,8 @@ function App() {
           />
 
         </Routes>
+
+        </div>
 
       </ReactLenis>
 

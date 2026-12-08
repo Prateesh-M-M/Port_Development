@@ -476,7 +476,7 @@ export default function AINergy() {
   });
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-transparent text-foreground">
       <Header />
 
       <motion.div

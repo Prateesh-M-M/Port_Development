@@ -93,7 +93,4 @@ html.dark .text-muted-foreground {
   color: #cfcfd4 !important;
 }
 
-#root {
-  position: relative;
-  isolation: isolate;
-}
+

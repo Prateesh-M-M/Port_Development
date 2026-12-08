@@ -283,7 +283,7 @@ const BackgroundParticles = () => {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="fixed inset-0 pointer-events-none -z-10"
+      className="fixed inset-0 pointer-events-none -z-[1]"
       style={{
         background: "transparent",
         filter: `blur(${BLUR_PX}px)`,
