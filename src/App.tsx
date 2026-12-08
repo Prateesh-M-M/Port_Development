@@ -46,7 +46,7 @@ import PatternDesign from "./Projects/PatternDesign";
 import PlanetPirate from "./Projects/PlanetPirate";
 
 
-/* =========================================================
+/* 
   SCROLL MANAGER
   Lenis caches the document's scroll height when it mounts.
   Client-side route changes (case study <-> homepage) swap
@@ -54,17 +54,15 @@ import PlanetPirate from "./Projects/PlanetPirate";
   page height changed. Without this, the visual scroll
   position can get stuck, making navigation look like it
   silently failed even though the route did change.
-========================================================= */
+ */
 
 function ScrollManager() {
   const location = useLocation();
   const lenis = useLenis();
 
   useEffect(() => {
-    // Recalculate Lenis's internal measurements for the newly
-    // mounted page. Deliberately NOT forcing scrollTo(0) here,
-    // since HomePage may still need to scroll to a pending
-    // section target stored in sessionStorage.
+    // Recalculate Lenis's internal measurements for the newly mounted page. Deliberately NOT forcing scrollTo(0) here,
+    // since HomePage may still need to scroll to a pending section target stored in sessionStorage.
     if (lenis) {
       lenis.resize();
     }

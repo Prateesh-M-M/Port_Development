@@ -15,12 +15,12 @@
 @layer base {
   :root {
     --bg: #f8fafc;
-    --fg: #0f172a;
+    --fg: #171717;
     --card: #ffffff;
-    --card-fg: #0f172a;
+    --card-fg: #171717;
     --primary: #8b5cf6;
     --muted: #f1f5f9;
-    --muted-fg: #64748b;
+    --muted-fg: #404040;
     --border: #e2e8f0;
     --glass-bg: rgba(255, 255, 255, 0.7);
     --glass-border: rgba(0, 0, 0, 0.1);
@@ -81,4 +81,19 @@
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+}
+
+/* Light mode */
+html:not(.dark) .text-muted-foreground {
+  color: #404040 !important;
+}
+
+/* Dark mode */
+html.dark .text-muted-foreground {
+  color: #cfcfd4 !important;
+}
+
+#root {
+  position: relative;
+  isolation: isolate;
 }
