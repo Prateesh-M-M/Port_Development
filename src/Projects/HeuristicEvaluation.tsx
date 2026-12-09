@@ -9,7 +9,6 @@ import {
 
 import {
   ArrowDown,
-  ArrowUpRight,
   Check,
   Layers,
   Search,

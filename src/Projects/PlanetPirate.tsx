@@ -13,7 +13,6 @@ import {
 
 import {
   ArrowDown,
-  ArrowUpRight,
   ChevronDown,
   ChevronUp,
   Target,
