@@ -66,7 +66,7 @@ export const ContactSection = () => {
   const isLoading = status.type === "loading";
 
   return (
-    <section id="contact" className="max-w-7xl mx-auto px-6 py-24">
+    <section id="contact" className="max-w-7xl mx-auto px-6 py-10">
       <motion.div
         initial={{ opacity: 0, y: 50 }}
         whileInView={{ opacity: 1, y: 0 }}

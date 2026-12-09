@@ -11,7 +11,7 @@ const stats = [
 
 export const AboutSection = () => {
   return (
-    <section id="about" className="max-w-7xl mx-auto px-6 py-24">
+    <section id="about" className="max-w-7xl mx-auto px-6 py-10">
       <motion.div
         className="flex flex-col md:flex-row gap-16 items-center"
         initial={{ opacity: 0, y: 50 }}
