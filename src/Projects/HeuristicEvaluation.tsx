@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 
 import Header from "../components/Header/Header";
+import RandomNextProject from "../components/RandomNextProject/RandomNextProject";
 import CaseStudyNav from "../components/CaseStudyNav/CaseStudyNav";
 
 /* PROJECT MEDIA
@@ -645,16 +646,7 @@ export default function MyntraHeuristicEvaluation() {
               </Reveal>
             </div>
 
-            <div className="mt-32 border-t border-border pt-12">
-              <p className="text-xs uppercase tracking-widest text-muted-foreground">
-                Next Case Study
-              </p>
-
-              <button className="group mt-5 flex items-center gap-4 text-3xl font-bold md:text-5xl">
-                Heuristic Evaluation
-                <ArrowUpRight className="transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
-              </button>
-            </div>
+            <RandomNextProject />
           </div>
         </section>
       </main>

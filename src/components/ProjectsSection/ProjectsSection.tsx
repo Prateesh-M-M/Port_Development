@@ -2,7 +2,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight} from "lucide-react";
 
-type ProjectCategory =
+export type ProjectCategory =
   | "Case Studies"
   | "Graphic Design"
   | "Motion Graphics"
@@ -10,7 +10,7 @@ type ProjectCategory =
 
 type MotionPosition = "left" | "top" | "bottom" | "right";
 
-type Project = {
+export type Project = {
   id: number;
   title: string;
   subtitle: string;
@@ -22,18 +22,7 @@ type Project = {
   motionPosition?: MotionPosition;
 };
 
-export const ProjectsSection = () => {
-  const [activeCategory, setActiveCategory] =
-    useState<ProjectCategory>("Case Studies");
-
-  const categories: ProjectCategory[] = [
-    "Case Studies",
-    "Graphic Design",
-    "Motion Graphics",
-    "Others",
-  ];
-
-  const projects: Project[] = [
+export const projects: Project[] = [
     // CASE STUDIES
 
     {
@@ -162,6 +151,17 @@ export const ProjectsSection = () => {
       image: "https://cdn.dribbble.com/userupload/49286339/file/3515b206f5cba2c54fdc32b07d5640a8.png?resize=1504x846&vertical=center",
       gridClass: "md:col-span-7 h-[360px]",
     },
+  ];
+
+export const ProjectsSection = () => {
+  const [activeCategory, setActiveCategory] =
+    useState<ProjectCategory>("Case Studies");
+
+  const categories: ProjectCategory[] = [
+    "Case Studies",
+    "Graphic Design",
+    "Motion Graphics",
+    "Others",
   ];
 
   const filteredProjects = projects.filter(

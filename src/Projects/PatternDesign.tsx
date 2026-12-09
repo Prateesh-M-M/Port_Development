@@ -10,6 +10,7 @@ import {
 import { ArrowDown, Layers, X } from "lucide-react";
 
 import Header from "../components/Header/Header";
+import RandomNextProject from "../components/RandomNextProject/RandomNextProject";
 
 /* PROJECT MEDIA  (images only) */
 
@@ -240,6 +241,8 @@ export default function GeometricPatternDesign() {
             </div>
           </div>
         </section>
+
+        <RandomNextProject />
       </main>
 
       {/* LIGHTBOX */}
