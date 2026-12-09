@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Code2, Globe2, Layout, Users } from "lucide-react";
+import { AnimatedSectionHeading } from "../AnimatedSectionHeading";
 
 const stats = [
   { icon: <Layout className="w-6 h-6" />, label: "Years Experience", value: "2+" },
@@ -21,10 +22,11 @@ export const AboutSection = () => {
         <div className="flex-1 space-y-8">
           <div>
             <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4">
-              Passionate about <span className="text-gradient-primary">Digital Excellence</span>
+              Passionate about{" "}
+              <AnimatedSectionHeading>Memorable Experiences</AnimatedSectionHeading>
             </h2>
             <p className="text-lg text-muted-foreground leading-relaxed">
-I’m a UX/UI Designer passionate about combining design thinking, research and technology to create intuitive digital experiences. My interests span human-centered design, AI, HCI and emerging technologies. I enjoy solving complex problems and turning ideas into meaningful, functional experiences.
+              I’m a UX/UI Designer passionate about combining design thinking, research and technology to create intuitive digital experiences. My interests span human-centered design, AI, HCI and emerging technologies. I enjoy solving complex problems and turning ideas into meaningful, functional experiences.
             </p>
           </div>
         </div>

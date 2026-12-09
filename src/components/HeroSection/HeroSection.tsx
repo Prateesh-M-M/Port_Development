@@ -92,31 +92,18 @@ export const HeroSection = () => {
               Hi, I&apos;m
             </h1>
 
-            {/* Light theme: animated gradient name */}
-            <div className="block dark:hidden">
-              <motion.span
-                className="block pb-2 font-extrabold leading-none tracking-tight select-none bg-clip-text text-transparent text-[clamp(3rem,6.5vw,5.5rem)]"
-                style={{
-                  backgroundImage:
-                    "linear-gradient(90deg, #1d4ed8 0%, #4f46e5 25%, #c026d3 45%, #0ea5e9 65%, #1d4ed8 100%)",
-                  backgroundSize: "200% auto",
-                }}
-                animate={{ backgroundPosition: ["0% 50%", "200% 50%"] }}
-                transition={{ duration: 6, ease: "linear", repeat: Infinity }}
-              >
-                Prateesh M M
-              </motion.span>
-            </div>
-
-            {/* Dark theme: Lightswind aurora text effect */}
-            <div className="hidden dark:block">
-              <AuroraTextEffect
-                text="Prateesh M M"
-                fontSize="clamp(3rem, 6.5vw, 5.5rem)"
-                className="bg-transparent overflow-visible p-0 justify-start"
-                textClassName="bg-gradient-to-r from-cyan-400 via-purple-400 to-sky-300 bg-clip-text text-transparent pb-2 font-extrabold"
-              />
-            </div>
+            <motion.span
+              className="block pb-2 font-extrabold leading-none tracking-tight select-none bg-clip-text text-transparent text-[clamp(3rem,6.5vw,5.5rem)]"
+              style={{
+                backgroundImage:
+                  "linear-gradient(90deg, #1d4ed8 0%, #4f46e5 25%, #c026d3 45%, #0ea5e9 65%, #1d4ed8 100%)",
+                backgroundSize: "200% auto",
+              }}
+              animate={{ backgroundPosition: ["0% 50%", "200% 50%"] }}
+              transition={{ duration: 6, ease: "linear", repeat: Infinity }}
+            >
+              Prateesh M M
+            </motion.span>
           </motion.div>
 
           <motion.p

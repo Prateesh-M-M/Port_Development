@@ -187,7 +187,7 @@ export const ProjectsSection = () => {
       >
         <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4 text-center md:text-left">
           Selected{" "}
-          <span className="text-gradient-primary">Works</span>
+          <span className="section-gradient">Works</span>
         </h2>
 
         <p className="text-muted-foreground text-center md:text-left max-w-2xl text-lg">

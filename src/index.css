@@ -94,3 +94,37 @@ html.dark .text-muted-foreground {
 }
 
 
+.section-gradient {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+
+  background: linear-gradient(
+    90deg,
+    #FF5C6C 0%,
+    #FF7892 30%,
+    #F28BAA 55%,
+    #D94F78 80%,
+    #FF5C6C 100%
+  );
+
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  animation: section-gradient-move 5s ease-in-out infinite;
+}
+
+@keyframes section-gradient-move {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}

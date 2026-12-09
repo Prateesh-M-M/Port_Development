@@ -39,7 +39,7 @@ export const ServicesSection = () => {
         transition={{ duration: 0.8 }}
         className="mb-16 text-center"
       >
-        <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4 text-gradient-primary">
+        <h2 className="section-gradient text-3xl md:text-5xl mb-4">
           What I Do
         </h2>
         <p className="text-muted-foreground max-w-2xl mx-auto text-lg">

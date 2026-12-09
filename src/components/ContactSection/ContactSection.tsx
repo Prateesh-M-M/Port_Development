@@ -83,7 +83,7 @@ export const ContactSection = () => {
           <div className="flex-1 space-y-8">
             <div>
               <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">
-                Let's <span className="text-gradient-primary">Connect</span>
+                Let's <span className="section-gradient">Connect</span>
               </h2>
               <p className="text-muted-foreground">
                 Currently open for new opportunities and exciting collaborations.
