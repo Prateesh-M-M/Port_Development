@@ -173,7 +173,7 @@ export const ProjectsSection = () => {
   return (
     <section
       id="projects"
-      className="relative w-full max-w-[1500px] mx-auto px-6 md:px-8 py-8 overflow-hidden"
+      className="relative w-full max-w-[1500px] mx-auto px-6 md:px-8 py-0 overflow-hidden"
     >
       
       {/* SECTION HEADING */}
